@@ -11,3 +11,12 @@
 !/Source/**/*.inl
 !/Source/**/*.Build.cs
 !/Source/**/*.Target.cs
+
+# Public project documentation and curated test evidence
+!/README.md
+!/Docs/
+/Docs/*
+!/Docs/ARCHITECTURE.md
+!/Docs/KitCampaignVerification.json
+!/Docs/FinalPlayerVerification.json
+!/Docs/LiveEnemyCombatVerification.json

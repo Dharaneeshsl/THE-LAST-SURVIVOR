@@ -1,0 +1,70 @@
+{
+  "method": "Real PIE, accelerated Director calls, controlled damage and teleports; player invulnerable during encounter-count checks",
+  "rounds": [
+    {
+      "round": 1,
+      "required": 15,
+      "distinct_regular_enemies": 15,
+      "kills": 15,
+      "wave": 3,
+      "active_after_clear": 0,
+      "cinematic_returned_control": true
+    },
+    {
+      "round": 2,
+      "required": 25,
+      "distinct_regular_enemies": 25,
+      "kills": 25,
+      "wave": 3,
+      "active_after_clear": 0,
+      "cinematic_returned_control": true
+    },
+    {
+      "round": 3,
+      "required": 35,
+      "distinct_regular_enemies": 35,
+      "kills": 35,
+      "wave": 3,
+      "active_after_clear": 0,
+      "cinematic_returned_control": true
+    }
+  ],
+  "Ranger": {
+    "SM_RangerHelm": "head",
+    "SM_RangerRig": "spine_05"
+  },
+  "Raider": {
+    "SM_RaiderHelm": "head",
+    "SM_RaiderRig": "spine_05"
+  },
+  "Titan": {
+    "SM_TitanHelm": "head",
+    "SM_TitanRig": "spine_05"
+  },
+  "boss": {
+    "initial": {
+      "health": 5000.0,
+      "armor": 500.0
+    },
+    "phases": [
+      {
+        "health": 3750.0,
+        "phase": 2
+      },
+      {
+        "health": 2500.0,
+        "phase": 3
+      },
+      {
+        "health": 1250.0,
+        "phase": 4
+      }
+    ],
+    "reinforcements": 2,
+    "victory_screen": true,
+    "completed_save": true
+  },
+  "regular_enemy_total": 75,
+  "extended_inventory_travel": true,
+  "result": "passed"
+}

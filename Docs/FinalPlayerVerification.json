@@ -1,0 +1,16 @@
+{
+  "method": "Actual player-input injection in PIE, controlled incoming damage and reflected restart; saves restored in finally.",
+  "movement_cm": 191.8417132284103,
+  "shots_and_reload": {
+    "spent": 2,
+    "restored_magazine": 30
+  },
+  "damage_and_healing": {
+    "damage_health": 80,
+    "damage_armor": 70,
+    "healed_to": 100,
+    "medikits_consumed": 1
+  },
+  "death_and_restart": "passed",
+  "result": "passed"
+}

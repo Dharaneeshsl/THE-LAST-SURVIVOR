@@ -1,0 +1,12 @@
+{
+  "method": "Rendered PIE, actual StateTree/AI Perception attacks and physical bullet traces. Controlled stationary placement; no direct damage calls. Other bots disabled; saves restored.",
+  "actual_ai_hit": {
+    "before_health": 100.0,
+    "after_health": 97.4,
+    "armor_after": 96.1,
+    "state": "Attack or pursue"
+  },
+  "solid_wall_blocks_sight_and_damage": true,
+  "shielded_health": 97.4,
+  "result": "passed"
+}

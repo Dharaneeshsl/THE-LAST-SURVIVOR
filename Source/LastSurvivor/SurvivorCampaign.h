@@ -54,6 +54,7 @@ public:
     UPROPERTY() int32 Round = 1;
     UPROPERTY() TArray<int32> Loadout = {0, 1, 4};
     UPROPERTY() TArray<int32> Magazines = {30, 35, 12};
+    UPROPERTY() int32 EquippedSlot = 0;
     UPROPERTY() int32 Ammo = 420;
     UPROPERTY() TArray<int32> Medicine = {2, 1, 1, 1};
     UPROPERTY() float Armor = 60;
@@ -182,6 +183,7 @@ protected:
     void OnKilled() override;
 private:
     void Think();
+    bool SeekReloadCover(const ASurvivorPlayer& Threat);
     void MoveToward(FVector Destination);
     void Shoot(ASurvivorPlayer& Target);
     FVector Anchor = FVector::ZeroVector;

@@ -1,0 +1,22 @@
+{
+  "compile": {
+    "/Game/LastSurvivor/Blueprints/BP_LSAIController.BP_LSAIController": [],
+    "/Game/LastSurvivor/Blueprints/BP_LSArsenal.BP_LSArsenal": [],
+    "/Game/LastSurvivor/Blueprints/BP_LSController.BP_LSController": [],
+    "/Game/LastSurvivor/Blueprints/BP_LSEnemy.BP_LSEnemy": [],
+    "/Game/LastSurvivor/Blueprints/BP_LSHUD.BP_LSHUD": [],
+    "/Game/LastSurvivor/Blueprints/BP_LSLoot.BP_LSLoot": [],
+    "/Game/LastSurvivor/Blueprints/BP_LSMode.BP_LSMode": [],
+    "/Game/LastSurvivor/Blueprints/BP_LSPlayer.BP_LSPlayer": [],
+    "/Game/LastSurvivor/Blueprints/BP_LSSave.BP_LSSave": [],
+    "/Game/LastSurvivor/AI/BP_LSDecisionTask.BP_LSDecisionTask": [],
+    "/Game/LastSurvivor/AI/BP_LSStateCondition.BP_LSStateCondition": [],
+    "/Game/LastSurvivor/UI/WBP_LastSurvivor.WBP_LastSurvivor": [],
+    "/Game/LastSurvivor/Animations/ABP_LSCombat.ABP_LSCombat": []
+  },
+  "state_tree": {
+    "bSuccess": true,
+    "messages": []
+  },
+  "test_fields_hidden": true
+}

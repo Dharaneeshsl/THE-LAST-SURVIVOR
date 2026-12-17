@@ -450,13 +450,15 @@ bool ASurvivorPlayer::AcceptLoot(ESurvivorLoot Kind, int32 Quantity)
     {
         if (Quantity >= GetDefault<USurvivorArsenal>()->Weapons.Num()) return false;
         const int32 TargetSlot = Slot == 2 ? 0 : Slot;
-        if (Loadout[TargetSlot] == Quantity || HealUntil > 0) return false;
-        Reserve = FMath::Min(MaxReserve, Reserve + Magazines[TargetSlot]);
+        if (Loadout.Contains(Quantity) || HealUntil > 0 || ReloadUntil > 0) return false;
+        // Refuse a swap that would discard rounds from a larger magazine.
+        const int32 Total = Reserve + Magazines[TargetSlot];
+        const int32 Loaded = FMath::Min(Total, Mission(*this)->Weapon(Quantity).Magazine);
+        if (Total - Loaded > MaxReserve) return false;
         Loadout[TargetSlot] = Quantity;
-        Magazines[TargetSlot] = FMath::Min(Reserve, Mission(*this)->Weapon(Quantity).Magazine);
-        Reserve -= Magazines[TargetSlot];
+        Magazines[TargetSlot] = Loaded;
+        Reserve = Total - Loaded;
         Slot = TargetSlot;
-        ReloadUntil = 0;
     }
     else
     {
@@ -481,7 +483,7 @@ void ASurvivorPlayer::ApplyCheckpoint(const USurvivorCheckpoint& Save)
         Loadout[Index] = FMath::Clamp(Loadout[Index], 0, WeaponCount - 1);
         Magazines[Index] = FMath::Clamp(Magazines[Index], 0, Mission(*this)->Weapon(Loadout[Index]).Magazine);
     }
-    Slot = 0;
+    Slot = Loadout.IsValidIndex(Save.EquippedSlot) ? Save.EquippedSlot : 0;
     if (Save.Medicine.Num() == 4) Medicine = Save.Medicine;
     for (int32& Count : Medicine) Count = FMath::Clamp(Count, 0, MaxMedicine);
     Reserve = FMath::Clamp(Save.Ammo, 0, MaxReserve);
@@ -493,6 +495,7 @@ void ASurvivorPlayer::WriteCheckpoint(USurvivorCheckpoint& Save) const
 {
     Save.Loadout = Loadout;
     Save.Magazines = Magazines;
+    Save.EquippedSlot = Slot;
     Save.Ammo = Reserve;
     Save.Medicine = Medicine;
     Save.Armor = Armor;

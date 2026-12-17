@@ -3,9 +3,10 @@
 #include "Components/StaticMeshComponent.h"
 #include "DrawDebugHelpers.h"
 #include "Engine/Engine.h"
-#include "Engine/GameUserSettings.h"
+#include "GameFramework/GameUserSettings.h"
 #include "InputKeyEventArgs.h"
 #include "Engine/StaticMeshActor.h"
+#include "Engine/StaticMesh.h"
 #include "EngineUtils.h"
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetSystemLibrary.h"
@@ -181,7 +182,7 @@ ASurvivorEnemy* ASurvivorMode::SpawnEnemy(FVector Position, int32 Type, bool bIs
 {
     FActorSpawnParameters Params;
     Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButDontSpawnIfColliding;
-    auto* Enemy = GetWorld()->SpawnActor<ASurvivorEnemy>(Position, FRotator(0, FMath::FRandRange(-180, 180), 0), Params);
+    auto* Enemy = GetWorld()->SpawnActor<ASurvivorEnemy>(Position, FRotator(0, FMath::FRandRange(-180.f, 180.f), 0), Params);
     if (!Enemy) return nullptr;
     Enemy->bBoss = bIsBoss;
     Enemy->bReinforcement = bExtra;

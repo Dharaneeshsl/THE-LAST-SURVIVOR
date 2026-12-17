@@ -1,0 +1,28 @@
+{
+    "executable":  "Windows/MyProject.exe",
+    "level":  "FinalStand",
+    "exit":  0,
+    "engine":  "ok",
+    "errors":  0,
+    "warnings":  {
+                     "LogToolsetRegistry":  1,
+                     "LogStreaming":  2
+                 },
+    "method":  "DX11 offscreen, 1280x720 requested, direct map launch, stationary player, Confirm event via KE",
+    "evidence":  [
+                     "[2026.12.17-14.03.15:264][  0]LogWorld: Bringing World /Game/LastSurvivor/Maps/FinalStand.FinalStand up for play (max tick rate 60) at 2026.12.17-19.33.15",
+                     "[2026.12.17-14.03.15:383][  0]Called \u0027Confirm\u0027 on 1 instance(s) of class \u0027/Game/LastSurvivor/Blueprints/BP_LSPlayer.BP_LSPlayer_C\u0027 (1 succeeded)"
+                 ],
+    "profile":  {
+                    "discarded_frames":  180,
+                    "frames":  1321,
+                    "seconds":  22.03,
+                    "fps":  59.96,
+                    "p95_ms":  16.74,
+                    "above_33ms":  0
+                },
+    "passed":  true,
+    "material_fallbacks":  [
+
+                           ]
+}

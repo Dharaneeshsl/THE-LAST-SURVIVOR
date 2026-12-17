@@ -1,0 +1,34 @@
+{
+  "method": "Real PIE, controlled regular enemy damage, actor teleport to a supply location, repeated restart; original save bytes restored.",
+  "wave_intermission": 18.0,
+  "resume_debug": {
+    "screen": 1,
+    "field": true,
+    "snapshot_loot": 55
+  },
+  "repeated_restarts": 2,
+  "remaining_loot_count": 55,
+  "restored_inventory": {
+    "Ammo": 35,
+    "Reserve": 720,
+    "Medikits": 3,
+    "Bandages": 2,
+    "FirstAid": 1,
+    "EnergyDrinks": 2,
+    "Armor": 88.0,
+    "Health": 92.0,
+    "ActiveSlot": 0,
+    "Loadout": [
+      1,
+      2,
+      4
+    ]
+  },
+  "restored_objectives": {
+    "kills": 5,
+    "spawned": 5,
+    "wave": 2,
+    "active": 0
+  },
+  "result": "passed"
+}

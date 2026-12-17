@@ -7,6 +7,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "NavigationSystem.h"
+#include "Navigation/PathFollowingComponent.h"
 #include "TimerManager.h"
 
 ASurvivorEnemy::ASurvivorEnemy()
@@ -123,6 +124,45 @@ void ASurvivorEnemy::Tick(float Delta)
         AddMovementInput(DirectMove);
 }
 
+bool ASurvivorEnemy::SeekReloadCover(const ASurvivorPlayer& Threat)
+{
+    auto* AI = GetController<AAIController>();
+    auto* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
+    if (!AI || !Nav) return false;
+
+    const FVector Origin = GetActorLocation();
+    const FVector Away = (Origin - Threat.GetActorLocation()).GetSafeNormal2D();
+    const float Turn = GetUniqueID() % 2 ? 1.f : -1.f;
+    const auto* Capsule = GetCapsuleComponent();
+    const float Height = Capsule->GetScaledCapsuleHalfHeight();
+    FCollisionQueryParams Query(SCENE_QUERY_STAT(ReloadCover), false, this);
+    Query.AddIgnoredActor(&Threat);
+    // Only sample when reloading with confirmed sight. Prefer nearby lateral cover.
+    for (const float Radius : {320.f, 540.f})
+    {
+        for (const float Angle : {75.f, -75.f, 40.f, -40.f, 0.f})
+        {
+            const FVector Candidate = Origin + Away.RotateAngleAxis(Angle * Turn, FVector::UpVector) * Radius;
+            FNavLocation Floor;
+            if (!Nav->ProjectPointToNavigation(Candidate, Floor, FVector(80, 80, 170))) continue;
+            const FVector Center = Floor.Location + FVector::UpVector * (Height + 2);
+            if (GetWorld()->OverlapBlockingTestByChannel(Center, FQuat::Identity, ECC_Pawn,
+                FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(), Height), Query)) continue;
+            FHitResult Hit;
+            if (!GetWorld()->LineTraceSingleByChannel(Hit, Threat.GetPawnViewLocation(),
+                Center + FVector::UpVector * 48, ECC_Visibility, Query)) continue;
+            if (!Hit.GetComponent() || Hit.GetComponent()->GetCollisionObjectType() != ECC_WorldStatic) continue;
+            if (AI->MoveToLocation(Floor.Location, 35.f, false, true, false, true, nullptr, false)
+                == EPathFollowingRequestResult::RequestSuccessful)
+            {
+                DirectMove = FVector::ZeroVector;
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 void ASurvivorEnemy::Think()
 {
     auto* Mode = GetWorld()->GetAuthGameMode<ASurvivorMode>();
@@ -159,7 +199,7 @@ void ASurvivorEnemy::Think()
         Magazine = Capacity;
         PlayAtPosition(ReloadCue, Location, .42f);
         RecoveryUntil = Now + (bBoss ? 2.15 : 1.5);
-        if (!bBoss && bInSight)
+        if (!bBoss && bInSight && !SeekReloadCover(*Player))
         {
             const FVector Side = FVector::CrossProduct(FVector::UpVector, ToPlayer.GetSafeNormal2D());
             MoveToward(Location - ToPlayer.GetSafeNormal2D() * 330 + Side * (GetUniqueID() % 2 ? 480 : -480));
@@ -222,7 +262,7 @@ void ASurvivorEnemy::Shoot(ASurvivorPlayer& Target)
     if (FMath::FRand() > Accuracy || (bBoss && Target.GetVelocity().SizeSquared2D() > FMath::Square(570.f)))
     {
         const FVector Side = FVector::CrossProduct(FVector::UpVector, (AimPoint - Origin).GetSafeNormal2D());
-        AimPoint += Side * FMath::FRandRange(75, 185) * (FMath::RandBool() ? 1.f : -1.f);
+        AimPoint += Side * FMath::FRandRange(75.f, 185.f) * (FMath::RandBool() ? 1.f : -1.f);
     }
     FHitResult Impact;
     const FCollisionQueryParams Query(SCENE_QUERY_STAT(SurvivorHostileShot), true, this);

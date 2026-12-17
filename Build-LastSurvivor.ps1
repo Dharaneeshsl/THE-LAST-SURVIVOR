@@ -2,7 +2,8 @@
 param(
     [Parameter(Mandatory)]
     [string]$EngineRoot,
-    [switch]$Package
+    [switch]$Package,
+    [switch]$CheckGame
 )
 
 $ErrorActionPreference = 'Stop'
@@ -11,10 +12,13 @@ $engine = (Resolve-Path -LiteralPath $EngineRoot).Path
 $buildTool = Join-Path $engine 'Engine/Build/BatchFiles/Build.bat'
 $automationTool = Join-Path $engine 'Engine/Build/BatchFiles/RunUAT.bat'
 $maps = @('UrbanStrike', 'DarkForest', 'FinalStand')
-foreach ($map in $maps) {
-    $mapFile = Join-Path $PSScriptRoot "Content/LastSurvivor/Maps/$map.umap"
-    if (-not (Test-Path -LiteralPath $mapFile -PathType Leaf)) {
-        throw "Campaign map missing: $mapFile"
+if ($CheckGame -and $Package) { throw 'Choose either -CheckGame or -Package.' }
+if (-not $CheckGame) {
+    foreach ($map in $maps) {
+        $mapFile = Join-Path $PSScriptRoot "Content/LastSurvivor/Maps/$map.umap"
+        if (-not (Test-Path -LiteralPath $mapFile -PathType Leaf)) {
+            throw "Campaign map missing: $mapFile"
+        }
     }
 }
 if (-not (Test-Path -LiteralPath $buildTool -PathType Leaf)) {
@@ -31,6 +35,18 @@ if (-not ($descriptor.Modules | Where-Object Name -eq 'LastSurvivor')) {
     $descriptor.Modules = @($descriptor.Modules) + @(
         [pscustomobject]@{ Name = 'LastSurvivor'; Type = 'Runtime'; LoadingPhase = 'Default' }
     )
+}
+
+if ($CheckGame) {
+    # Keep content-only startup intact. Each check gets a clean source snapshot.
+    $check = Join-Path $PSScriptRoot ('Saved/Checks/' + [guid]::NewGuid().ToString('N').Substring(0,8))
+    New-Item -ItemType Directory -Path $check -Force | Out-Null
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Source') -Destination $check -Recurse
+    $checkProject = Join-Path $check 'MyProject.uproject'
+    [IO.File]::WriteAllText($checkProject, ($descriptor | ConvertTo-Json -Depth 20), $utf8)
+    & $buildTool MyProject Win64 Development "-Project=$checkProject" -NoHotReloadFromIDE -MaxParallelActions=1 -NoPCH -NoSharedPCH -NoUBA
+    if ($LASTEXITCODE -ne 0) { throw "Win64 game build failed with exit code $LASTEXITCODE." }
+    return
 }
 
 $buildSucceeded = $false

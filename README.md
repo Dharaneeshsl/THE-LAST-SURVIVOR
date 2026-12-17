@@ -41,7 +41,15 @@ Starting a new campaign replaces the active checkpoint. Restart restores the lat
 
 The [native module](Source/LastSurvivor) separates [campaign flow](Source/LastSurvivor/SurvivorCampaign.cpp), [movement and weapons](Source/LastSurvivor/SurvivorFighter.cpp), [enemy behavior](Source/LastSurvivor/SurvivorEnemy.cpp) and [HUD](Source/LastSurvivor/SurvivorHUD.cpp). The active Blueprint campaign has its own implementation. See the [architecture guide](Docs/ARCHITECTURE.md).
 
-Use a separate copy of the complete project for native development. Install the UE 5.9 Windows C++ toolchain, Windows SDK and .NET Framework SDK. From PowerShell run the following with your installation path.
+Install UE 5.9, Visual Studio 2022 C++ Build Tools and the Windows SDK. Close Unreal before compiling on memory-constrained machines. To check a source-only clone, run this command from PowerShell with your engine path.
+
+~~~powershell
+.\Build-LastSurvivor.ps1 -EngineRoot 'D:\Epic Games\UE_5.9' -CheckGame
+~~~
+
+This compiles and links a Development game target under Saved/Checks. It leaves project startup unchanged and produces an uncooked binary. Each run uses a fresh directory.
+
+For editor development, use a separate copy of the complete project and install the .NET Framework SDK required by SwarmInterface. Run the following command.
 
 ~~~powershell
 .\Build-LastSurvivor.ps1 -EngineRoot 'D:\Epic Games\UE_5.9'
@@ -55,3 +63,5 @@ The [accelerated editor test](Docs/KitCampaignVerification.json) used teleports,
 
 This is a campaign alpha. Maps combine scanned scenery with blockout geometry. True prone movement, production art, full balance testing and sustained combat profiling remain open.
 
+
+See the [implementation checklist](Docs/FINAL-CHECKLIST.md) and [Windows map profiles](Docs/WindowsValidation.md). The December 17 Windows build passed standalone startup and three direct map checks. The native Win64 game target compiled separately. The editor target still requires the .NET Framework SDK on the build machine.

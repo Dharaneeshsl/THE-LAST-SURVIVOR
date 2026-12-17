@@ -1,0 +1,13 @@
+# Source-only repository. Keep Unreal assets, local settings and build output local.
+/*
+!/.gitignore
+!/MyProject.uproject
+!/Build-LastSurvivor.ps1
+!/Source/
+/Source/**
+!/Source/**/
+!/Source/**/*.cpp
+!/Source/**/*.h
+!/Source/**/*.inl
+!/Source/**/*.Build.cs
+!/Source/**/*.Target.cs
